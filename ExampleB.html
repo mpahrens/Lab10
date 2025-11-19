@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Study Materials – Version B (No Skeleton)</title>
+  <style>
+    /* --- Page layout / background --- */
+    :root {
+      --canvas-bg: #f5f1e8;      /* “Canvas/paper” style */
+      --card-bg: #ffffff;
+      --accent-blue: #2563eb;    /* Accent blue */
+      --accent-blue-dark: #1d4ed8;
+      --border-color: #d4d4d4;
+      --text-muted: #666666;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--canvas-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app-shell {
+      max-width: 900px;
+      width: 100%;
+      margin: 2rem;
+      background: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      padding: 1.75rem 2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* --- Header --- */
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      border-bottom: 1px solid #f0f0f0;
+      padding-bottom: 0.75rem;
+    }
+
+    .app-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .app-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* --- Class button row --- */
+    .classes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .classes button {
+      border: 1px solid var(--border-color);
+      background: #ffffff;            /* White buttons for Von Restorff baseline */
+      color: #222222;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.08s ease, box-shadow 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    .classes button:hover {
+      background: #f3f4f6;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+    }
+
+    .classes button:active {
+      transform: translateY(0);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    .classes button[data-active="true"] {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue-dark);
+    }
+
+    /* --- Main content panels --- */
+    .main-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 720px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      min-height: 120px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .panel-body {
+      font-size: 0.95rem;
+      color: #222;
+    }
+
+    .panel-muted {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* --- Document buttons in list --- */
+    .doc-button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.4rem 0.5rem;
+      margin: 0.2rem 0;
+      border-radius: 8px;
+      border: none;
+      background: #f3f4ff;  /* Slightly tinted to stand out */
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.12s ease, transform 0.08s ease;
+    }
+
+    .doc-button:hover {
+      background: #e0e7ff;
+      transform: translateY(-1px);
+    }
+
+    /* --- Optional status strip (not used here, but easy to add back) --- */
+    .status-strip {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <div class="app-title">Student Study Materials</div>
+        <div class="app-subtitle">Select a class, then a document to access.</div>
+      </div>
+      <div class="app-subtitle">Version B</div>
+    </header>
+
+    <div class="classes">
+      <button data-class="CS3041">CS3041 – Human Computer Interaction</button>
+      <button data-class="CS3516">CS3516 – Computer Networks</button>
+      <button data-class="CS4801">CS4801 – Introduction to Cryptography</button>
+    </div>
+
+    <div class="main-layout">
+      <section id="docsPanel" class="panel">
+        <div class="panel-title">Documents</div>
+        <div class="panel-body">
+          <div class="panel-muted">
+            Choose a class above to load its materials.
+          </div>
+        </div>
+      </section>
+
+      <section id="contentPanel" class="panel">
+        <div class="panel-title">Document content</div>
+        <div class="panel-body">
+          <div class="panel-muted">
+            Select a document on the left to view its content.
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const data = {
+      CS3041: [
+        { title: "Lecture 1 Notes", text: "Lecture notes detailing contextual design, qualitative analysis, and general HCI awesomeness." },
+        { title: "Homework Feedback", text: "Hastily scribbled project feedback from a clueless teaching assistant. At least he tried." }
+      ],
+      CS3516: [
+        { title: "Chapter 3 Summary", text: "Overview of networking layer protocols and their implementation. Looks all route to me." },
+        { title: "Networking Protocol Joke", text: "I used to have a joke I told at parties about the UDP protocol. But I could never tell if they got it." }
+      ],
+      CS4801: [
+        { title: "Lecture 4 Remarks", text: "The professor's unfinished notes on SHA-256. I'm sure he'll hash out the details later." },
+        { title: "Exam Formula Sheet", text: "Notes regarding RSA, Diffie-Hellman, and Elliptic Curve algorithms. They seem quite *key* to student success." }
+      ]
+    };
+
+    const docsPanel = document.getElementById("docsPanel");
+    const contentPanel = document.getElementById("contentPanel");
+    const classButtons = document.querySelectorAll(".classes button");
+
+    // README -- Use these to simulate the Doherty Threshold
+    const CLASS_LOAD_DELAY_MS = 700;
+    const DOC_LOAD_DELAY_MS   = 700;
+
+    classButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const cls = btn.dataset.class;
+        setActiveClassButton(btn);
+        contentPanel.querySelector(".panel-body").innerHTML =
+          '<div class="panel-muted">Select a document on the left to view its content.</div>';
+        loadDocs(cls);
+      });
+    });
+
+    function setActiveClassButton(activeBtn) {
+      classButtons.forEach(btn => btn.removeAttribute("data-active"));
+      activeBtn.setAttribute("data-active", "true");
+    }
+
+    function loadDocs(cls) {
+      docsPanel.querySelector(".panel-body").innerHTML = "";
+
+      setTimeout(() => {
+        const docs = data[cls];
+        const body = docsPanel.querySelector(".panel-body");
+        body.innerHTML = "";
+
+        docs.forEach((doc, idx) => {
+          const btn = document.createElement("button");
+          btn.className = "doc-button";
+          btn.textContent = doc.title;
+          btn.addEventListener("click", () => loadContent(cls, idx));
+          body.appendChild(btn);
+        });
+      }, CLASS_LOAD_DELAY_MS);
+    }
+
+    function loadContent(cls, index) {
+      const body = contentPanel.querySelector(".panel-body");
+      body.innerHTML = ""; // clear existing content
+
+      setTimeout(() => {
+        body.textContent = data[cls][index].text;
+      }, DOC_LOAD_DELAY_MS);
+    }
+  </script>
+</body>
+</html>
